@@ -1,0 +1,37 @@
+# Resultados regenerables
+outputs/figures/*
+outputs/tables/*
+
+!outputs/figures/.gitkeep
+!outputs/tables/.gitkeep
+
+# Datos locales
+data/raw/*
+data/processed/*
+
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Archivos temporales
+*.tmp
+*.log
+*.bak
+*~
+
+# Configuración local de VS Code
+.vscode/
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
+
+# Archivos auxiliares de LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.run.xml
+*.synctex.gz
