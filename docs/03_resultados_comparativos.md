@@ -26,6 +26,16 @@
 | Daños económicos | billones USD 2019 | 19.136 | 19.139 | 0.003 |
 | Consumo | billones USD 2019 | 593.727 | 593.645 | -0.082 |
 
+## Horizonte de simulación y visualización
+
+El modelo se resolvió con su horizonte completo de 81 periodos quinquenales, entre 2020 y 2420.
+
+Las figuras principales se limitan a 2020–2200 para priorizar el periodo de mayor relevancia climática y de política pública.
+
+Esta selección es únicamente visual: las simulaciones y los archivos CSV conservan el horizonte completo.
+
+Después de 2200, las trayectorias están cada vez más influidas por los límites de mitigación, las emisiones negativas y las condiciones terminales del modelo.
+
 ## Figuras generadas
 
 - `outputs/figures/03_temperatura_atmosferica.png`

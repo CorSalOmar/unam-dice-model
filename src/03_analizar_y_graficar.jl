@@ -1100,6 +1100,49 @@ open(
 
     println(archivo)
 
+        println(
+        archivo,
+        "## Horizonte de simulación y visualización",
+    )
+
+    println(archivo)
+
+    println(
+        archivo,
+        "El modelo se resolvió con su horizonte completo ",
+        "de 81 periodos quinquenales, entre 2020 y 2420.",
+    )
+
+    println(archivo)
+
+    println(
+        archivo,
+        "Las figuras principales se limitan a 2020–2200 ",
+        "para priorizar el periodo de mayor relevancia ",
+        "climática y de política pública.",
+    )
+
+    println(archivo)
+
+    println(
+        archivo,
+        "Esta selección es únicamente visual: las ",
+        "simulaciones y los archivos CSV conservan ",
+        "el horizonte completo.",
+    )
+
+    println(archivo)
+
+    println(
+        archivo,
+        "Después de 2200, las trayectorias están cada ",
+        "vez más influidas por los límites de mitigación, ",
+        "las emisiones negativas y las condiciones ",
+        "terminales del modelo.",
+    )
+
+    println(archivo)
+    
     println(
         archivo,
         "## Figuras generadas",
