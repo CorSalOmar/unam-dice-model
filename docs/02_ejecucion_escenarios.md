@@ -1,9 +1,5 @@
 # Ejecución de escenarios DICE2023
 
-## Fecha
-
-`2026-07-13 21:14`
-
 ## Escenario de referencia
 
 Se ejecutó el escenario oficial `cbopt`, correspondiente al óptimo costo-beneficio.
