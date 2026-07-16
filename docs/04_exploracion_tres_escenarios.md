@@ -4,9 +4,6 @@
 
 Esta comparación es exploratoria. La prueba técnica principal continúa siendo `cbopt` frente al escenario personalizado.
 
-- Fecha: `2026-07-15 22:11`
-- Rama de Git: `exploracion/tres-escenarios`
-
 ## Escenarios
 
 1. `base`: trayectoria oficial asociada a políticas actuales.

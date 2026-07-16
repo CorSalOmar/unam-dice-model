@@ -32,13 +32,16 @@
 
 # %% 1. Dependencias
 
+if !isinteractive() && !haskey(ENV, "GKSwstype")
+    ENV["GKSwstype"] = "100"
+end
+
 using DICEModel
 using DataFrames
 using CSV
 using PrettyTables
 using Plots
 using Plots.PlotMeasures
-using Dates
 
 
 # %% 2. Rutas del proyecto
@@ -100,11 +103,23 @@ const NOMBRE_BASE_04 =
 const NOMBRE_CBOPT_04 =
     "Óptimo costo-beneficio: cbopt"
 
+const ANIO_TITULACION_04 =
+    2026
+
+const ULTIMOS_DOS_DIGITOS_TITULACION_04 =
+    mod(
+        ANIO_TITULACION_04,
+        100,
+    )
+
+const LIMITE_TEMPERATURA_04 =
+    ULTIMOS_DOS_DIGITOS_TITULACION_04 /
+    10.0
+
+@assert LIMITE_TEMPERATURA_04 == 2.6
+
 const NOMBRE_PERSONALIZADO_04 =
-    "Personalizado: miuup + límite 2.6 °C"
-
-
-const LIMITE_TEMPERATURA_04 = 2.6
+    "Personalizado: miuup + límite $(LIMITE_TEMPERATURA_04) °C"
 
 const ANIO_COMPARACION_04 = 2100
 
@@ -139,6 +154,24 @@ println("3. ", NOMBRE_PERSONALIZADO_04)
 
 
 # %% 4. Funciones auxiliares
+
+"""
+    mostrar_si_interactivo_04(grafica)
+
+Muestra una figura únicamente durante sesiones interactivas.
+En ejecuciones automatizadas los PNG se guardan sin intentar
+abrir una ventana gráfica.
+"""
+function mostrar_si_interactivo_04(
+    grafica,
+)::Nothing
+
+    if isinteractive()
+        display(grafica)
+    end
+
+    return nothing
+end
 
 """
     vector_region_unica_04(valor)
@@ -1121,7 +1154,7 @@ begin
         ruta_temperatura_04
     )
 
-    display(
+    mostrar_si_interactivo_04(
         grafica_temperatura_04
     )
 
@@ -1213,7 +1246,7 @@ begin
         ruta_emisiones_04
     )
 
-    display(
+    mostrar_si_interactivo_04(
         grafica_emisiones_04
     )
 
@@ -1296,7 +1329,7 @@ begin
         ruta_precio_04
     )
 
-    display(
+    mostrar_si_interactivo_04(
         grafica_precio_04
     )
 
@@ -1388,7 +1421,7 @@ begin
         ruta_mitigacion_04
     )
 
-    display(
+    mostrar_si_interactivo_04(
         grafica_mitigacion_04
     )
 
@@ -1492,7 +1525,7 @@ begin
         ruta_temperatura_horizonte_completo_04
     )
 
-    display(
+    mostrar_si_interactivo_04(
         grafica_temperatura_horizonte_completo_04
     )
 
@@ -1564,10 +1597,10 @@ begin
         ruta_emisiones_horizonte_completo_04
     )
 
-    display(
+    mostrar_si_interactivo_04(
         grafica_emisiones_horizonte_completo_04
     )
-
+    
     println(
         "Gráfica guardada en: ",
         ruta_emisiones_horizonte_completo_04,
@@ -1581,26 +1614,6 @@ ruta_documentacion_04 = joinpath(
     DIRECTORIO_DOCUMENTACION_04,
     "04_exploracion_tres_escenarios.md",
 )
-
-fecha_ejecucion_04 = Dates.format(
-    now(),
-    "yyyy-mm-dd HH:MM",
-)
-
-rama_git_04 = try
-
-    strip(
-        read(
-            `git -C $RAIZ_PROYECTO_04 branch --show-current`,
-            String,
-        )
-    )
-
-catch
-
-    "rama no identificada"
-
-end
 
 open(
     ruta_documentacion_04,
@@ -1626,18 +1639,6 @@ open(
         "Esta comparación es exploratoria. ",
         "La prueba técnica principal continúa siendo ",
         "`cbopt` frente al escenario personalizado.",
-    )
-
-    println(archivo)
-
-    println(
-        archivo,
-        "- Fecha: `$(fecha_ejecucion_04)`",
-    )
-
-    println(
-        archivo,
-        "- Rama de Git: `$(rama_git_04)`",
     )
 
     println(archivo)
