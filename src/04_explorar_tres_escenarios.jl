@@ -1383,8 +1383,183 @@ begin
 
 end
 
+# %% 17. Configurar horizonte completo
 
-# %% 17. Crear documentación automática
+anio_inicial_horizonte_04 =
+    first(tabla_base_separada_04.anio)
+
+anio_final_horizonte_04 =
+    last(tabla_base_separada_04.anio)
+
+@assert (
+    tabla_base_separada_04.anio ==
+    tabla_cbopt_04.anio ==
+    tabla_personalizada_04.anio
+)
+
+@assert anio_inicial_horizonte_04 == 2020
+@assert anio_final_horizonte_04 == 2420
+
+println("\nHORIZONTE COMPLETO DEL MODELO")
+println("-"^76)
+
+println(
+    "Periodo: ",
+    anio_inicial_horizonte_04,
+    "–",
+    anio_final_horizonte_04,
+)
+
+println(
+    "Número de periodos: ",
+    nrow(tabla_base_separada_04),
+)
+
+# %% 18. Diagnóstico de temperatura en el horizonte completo
+
+begin
+
+    ruta_temperatura_horizonte_completo_04 = joinpath(
+        DIRECTORIO_FIGURAS_04,
+        "04_temperatura_horizonte_completo.png",
+    )
+
+    grafica_temperatura_horizonte_completo_04 = plot(
+        tabla_base_separada_04.anio,
+        tabla_base_separada_04.temperatura_atmosferica_c;
+
+        label = NOMBRE_BASE_04,
+        linestyle = :dot,
+        xlabel = "Año",
+        ylabel = "Cambio de temperatura (°C)",
+        title = "Temperatura atmosférica: horizonte completo",
+        xlims = (
+            anio_inicial_horizonte_04,
+            anio_final_horizonte_04,
+        ),
+        legend = :topright,
+    )
+
+    plot!(
+        grafica_temperatura_horizonte_completo_04,
+        tabla_cbopt_04.anio,
+        tabla_cbopt_04.temperatura_atmosferica_c;
+
+        label = NOMBRE_CBOPT_04,
+        linestyle = :solid,
+    )
+
+    plot!(
+        grafica_temperatura_horizonte_completo_04,
+        tabla_personalizada_04.anio,
+        tabla_personalizada_04.temperatura_atmosferica_c;
+
+        label = NOMBRE_PERSONALIZADO_04,
+        linestyle = :dash,
+    )
+
+    hline!(
+        grafica_temperatura_horizonte_completo_04,
+        [LIMITE_TEMPERATURA_04];
+
+        label = "Restricción personalizada: 2.6 °C",
+        linestyle = :dashdot,
+        linewidth = 2,
+    )
+
+    savefig(
+        grafica_temperatura_horizonte_completo_04,
+        ruta_temperatura_horizonte_completo_04,
+    )
+
+    @assert isfile(
+        ruta_temperatura_horizonte_completo_04
+    )
+
+    display(
+        grafica_temperatura_horizonte_completo_04
+    )
+
+    println(
+        "Gráfica guardada en: ",
+        ruta_temperatura_horizonte_completo_04,
+    )
+
+end
+
+# %% 19. Diagnóstico de emisiones en el horizonte completo
+
+begin
+
+    ruta_emisiones_horizonte_completo_04 = joinpath(
+        DIRECTORIO_FIGURAS_04,
+        "04_emisiones_horizonte_completo.png",
+    )
+
+    grafica_emisiones_horizonte_completo_04 = plot(
+        tabla_base_separada_04.anio,
+        tabla_base_separada_04.emisiones_co2_gtco2_anio;
+
+        label = NOMBRE_BASE_04,
+        linestyle = :dot,
+        xlabel = "Año",
+        ylabel = "Emisiones de CO₂ (GtCO₂/año)",
+        title = "Emisiones globales de CO₂: horizonte completo",
+        xlims = (
+            anio_inicial_horizonte_04,
+            anio_final_horizonte_04,
+        ),
+        legend = :topright,
+    )
+
+    plot!(
+        grafica_emisiones_horizonte_completo_04,
+        tabla_cbopt_04.anio,
+        tabla_cbopt_04.emisiones_co2_gtco2_anio;
+
+        label = NOMBRE_CBOPT_04,
+        linestyle = :solid,
+    )
+
+    plot!(
+        grafica_emisiones_horizonte_completo_04,
+        tabla_personalizada_04.anio,
+        tabla_personalizada_04.emisiones_co2_gtco2_anio;
+
+        label = NOMBRE_PERSONALIZADO_04,
+        linestyle = :dash,
+    )
+
+    hline!(
+        grafica_emisiones_horizonte_completo_04,
+        [0.0];
+
+        label = "Emisiones netas cero",
+        linestyle = :dashdot,
+        linewidth = 2,
+    )
+
+    savefig(
+        grafica_emisiones_horizonte_completo_04,
+        ruta_emisiones_horizonte_completo_04,
+    )
+
+    @assert isfile(
+        ruta_emisiones_horizonte_completo_04
+    )
+
+    display(
+        grafica_emisiones_horizonte_completo_04
+    )
+
+    println(
+        "Gráfica guardada en: ",
+        ruta_emisiones_horizonte_completo_04,
+    )
+
+end
+
+# %% 20. Crear documentación automática
 
 ruta_documentacion_04 = joinpath(
     DIRECTORIO_DOCUMENTACION_04,
@@ -1516,7 +1691,16 @@ open(
         archivo,
         "## Archivos generados",
     )
+        println(
+        archivo,
+        "- `outputs/figures/04_temperatura_horizonte_completo.png`",
+    )
 
+    println(
+        archivo,
+        "- `outputs/figures/04_emisiones_horizonte_completo.png`",
+    )
+    
     println(archivo)
 
     println(
@@ -1576,6 +1760,27 @@ open(
         "del carbono. En su lugar se comparó la mitigación ",
         "efectiva resultante `MIU`.",
     )
+        println(archivo)
+
+    println(
+        archivo,
+        "Las simulaciones conservan el horizonte completo ",
+        "de `$(anio_inicial_horizonte_04)` a ",
+        "`$(anio_final_horizonte_04)`. Las gráficas ",
+        "principales se limitan a 2200, mientras que las ",
+        "figuras de horizonte completo se incluyen únicamente ",
+        "como diagnóstico de largo plazo.",
+    )
+
+    println(archivo)
+
+    println(
+        archivo,
+        "Después de 2200, los resultados están cada vez más ",
+        "influidos por emisiones negativas sostenidas, límites ",
+        "de mitigación y condiciones terminales. Por ello, ",
+        "no se interpretan como proyecciones realistas.",
+    )
 
 end
 
@@ -1584,7 +1789,7 @@ end
 )
 
 
-# %% 18. Resultado final
+# %% 21. Resultado final
 
 println("\n", "="^76)
 println("EXPLORACIÓN DE TRES ESCENARIOS TERMINADA")
@@ -1619,6 +1824,8 @@ println("1. ", ruta_temperatura_04)
 println("2. ", ruta_emisiones_04)
 println("3. ", ruta_precio_04)
 println("4. ", ruta_mitigacion_04)
+println("5. ", ruta_temperatura_horizonte_completo_04)
+println("6. ", ruta_emisiones_horizonte_completo_04)
 
 println("\nDocumentación:")
 

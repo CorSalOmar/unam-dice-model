@@ -4,7 +4,7 @@
 
 Esta comparación es exploratoria. La prueba técnica principal continúa siendo `cbopt` frente al escenario personalizado.
 
-- Fecha: `2026-07-15 21:31`
+- Fecha: `2026-07-15 22:11`
 - Rama de Git: `exploracion/tres-escenarios`
 
 ## Escenarios
@@ -27,6 +27,8 @@ Esta comparación es exploratoria. La prueba técnica principal continúa siendo
 | Consumo | billones USD 2019 | 590.764 | 593.727 | 593.645 | 2.881 | -0.082 |
 
 ## Archivos generados
+- `outputs/figures/04_temperatura_horizonte_completo.png`
+- `outputs/figures/04_emisiones_horizonte_completo.png`
 
 - `outputs/tables/04_series_tres_escenarios.csv`
 - `outputs/tables/04_configuracion_tres_escenarios.csv`
@@ -40,3 +42,7 @@ Esta comparación es exploratoria. La prueba técnica principal continúa siendo
 ## Nota metodológica
 
 No se comparó el parámetro `miuup` entre los tres escenarios porque el escenario `base` también se define mediante restricciones sobre el precio del carbono. En su lugar se comparó la mitigación efectiva resultante `MIU`.
+
+Las simulaciones conservan el horizonte completo de `2020` a `2420`. Las gráficas principales se limitan a 2200, mientras que las figuras de horizonte completo se incluyen únicamente como diagnóstico de largo plazo.
+
+Después de 2200, los resultados están cada vez más influidos por emisiones negativas sostenidas, límites de mitigación y condiciones terminales. Por ello, no se interpretan como proyecciones realistas.
