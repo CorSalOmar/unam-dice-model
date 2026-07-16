@@ -24,6 +24,12 @@
 
 # %% 1. Dependencias
 
+# Configuración para ejecutar y guardar figuras en
+# terminales o automatizaciones sin interfaz gráfica.
+if !isinteractive() && !haskey(ENV, "GKSwstype")
+    ENV["GKSwstype"] = "100"
+end
+
 using CSV
 using DataFrames
 using Plots
@@ -114,6 +120,26 @@ println(RAIZ_PROYECTO)
 
 
 # %% 4. Funciones auxiliares
+
+"""
+    mostrar_si_interactivo(grafica)
+
+Muestra una gráfica únicamente cuando Julia está ejecutándose
+en una sesión interactiva.
+
+En ejecuciones automatizadas la figura se guarda en disco,
+pero no se intenta abrir una ventana gráfica.
+"""
+function mostrar_si_interactivo(
+    grafica,
+)::Nothing
+
+    if isinteractive()
+        display(grafica)
+    end
+
+    return nothing
+end
 
 """
     valor_en_anio(tabla, columna, anio)
@@ -740,7 +766,9 @@ begin
 
     @assert isfile(ruta_temperatura)
 
-    display(grafica_temperatura)
+    mostrar_si_interactivo(
+        grafica_temperatura
+    )
 
     println(
         "Gráfica guardada en: ",
@@ -800,7 +828,9 @@ begin
 
     @assert isfile(ruta_emisiones)
 
-    display(grafica_emisiones)
+    mostrar_si_interactivo(
+        grafica_emisiones
+    )
 
     println(
         "Gráfica guardada en: ",
@@ -851,7 +881,9 @@ begin
 
     @assert isfile(ruta_precio)
 
-    display(grafica_precio)
+    mostrar_si_interactivo(
+        grafica_precio
+    )
 
     println(
         "Gráfica guardada en: ",
@@ -908,7 +940,9 @@ begin
 
     @assert isfile(ruta_miuup_grafica)
 
-    display(grafica_miuup)
+    mostrar_si_interactivo(
+        grafica_miuup
+    )
 
     println(
         "Gráfica guardada en: ",
@@ -1223,6 +1257,5 @@ println("\nDocumentación:")
 println("1. ", ruta_resumen_markdown)
 
 println(
-    "\nLos resultados están listos para redactar ",
-    "la nota técnica de una cuartilla.",
+    "\nLos resultados están listos",
 )

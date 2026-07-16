@@ -23,7 +23,6 @@ using DICEModel
 using DataFrames
 using CSV
 using PrettyTables
-using Dates
 
 
 # %% 2. Rutas
@@ -49,24 +48,50 @@ mkpath(DIRECTORIO_DOCUMENTACION)
 
 # %% 3. Configuración del experimento
 
-const CODIGO_REFERENCIA = "cbopt"
+const CODIGO_REFERENCIA =
+    "cbopt"
 
 const NOMBRE_REFERENCIA =
     "Óptimo costo-beneficio"
+
+
+# El límite de temperatura se deriva del año de titulación
+# de acuerdo con las instrucciones de la convocatoria.
+
+const ANIO_TITULACION =
+    2026
+
+const ULTIMOS_DOS_DIGITOS_TITULACION =
+    mod(
+        ANIO_TITULACION,
+        100,
+    )
+
+const LIMITE_TEMPERATURA_C =
+    ULTIMOS_DOS_DIGITOS_TITULACION /
+    10.0
+
+@assert LIMITE_TEMPERATURA_C == 2.6
+
 
 const CODIGO_MODIFICADO =
     "miuup_personalizado_t26"
 
 const NOMBRE_MODIFICADO =
-    "Mitigación personalizada y límite de 2.6 °C"
+    "Mitigación personalizada y límite de $(LIMITE_TEMPERATURA_C) °C"
 
-const LIMITE_TEMPERATURA_C = 2.6
 
-const MIUUP_INICIAL = 0.05
+const MIUUP_INICIAL =
+    0.05
 
-const INCREMENTO_MIUUP_POR_PERIODO = 0.07
+const INCREMENTO_MIUUP_POR_PERIODO =
+    0.07
 
-const MIUUP_MAXIMO = 1.10
+const MIUUP_MAXIMO =
+    1.10
+
+const TOLERANCIA_RESTRICCION_C =
+    1e-5
 
 
 println("="^72)
@@ -284,6 +309,37 @@ function seleccionar_anios(
     return tabla[indices, :]
 end
 
+"""
+    calcular_miuup_personalizado(t)
+
+Calcula el límite superior permitido para la tasa de
+mitigación en el periodo temporal `t`.
+
+La trayectoria:
+
+1. Parte de 5 %.
+2. Aumenta 7 puntos porcentuales por periodo quinquenal.
+3. Se limita a un máximo de 110 %.
+
+Fórmula:
+
+miuup[t] = min(0.05 + 0.07 * (t - 1), 1.10)
+"""
+function calcular_miuup_personalizado(
+    t::Integer,
+)::Float64
+
+    @assert t >= 1
+
+    return min(
+        MIUUP_INICIAL +
+        INCREMENTO_MIUUP_POR_PERIODO *
+        (t - 1),
+
+        MIUUP_MAXIMO,
+    )
+end
+
 
 # %% 5. Construir la trayectoria personalizada de miuup
 
@@ -301,13 +357,10 @@ anios_modelo = Int.(
     )
 )
 
-miuup_personalizado = min.(
-    MIUUP_INICIAL .+
-    INCREMENTO_MIUUP_POR_PERIODO .*
-    (indices_temporales .- 1),
-
-    MIUUP_MAXIMO,
-)
+miuup_personalizado =
+    calcular_miuup_personalizado.(
+        indices_temporales
+    )
 
 # Se representa explícitamente como periodos × regiones.
 miuup_personalizado_matriz = reshape(
@@ -316,10 +369,36 @@ miuup_personalizado_matriz = reshape(
     1,
 )
 
-@assert length(miuup_personalizado) == 81
-@assert first(miuup_personalizado) == 0.05
-@assert maximum(miuup_personalizado) == 1.10
-@assert all(diff(miuup_personalizado) .>= 0)
+@assert length(
+    miuup_personalizado
+) == 81
+
+@assert isapprox(
+    first(miuup_personalizado),
+    MIUUP_INICIAL;
+    atol = 1e-12,
+)
+
+@assert isapprox(
+    maximum(miuup_personalizado),
+    MIUUP_MAXIMO;
+    atol = 1e-12,
+)
+
+@assert all(
+    diff(miuup_personalizado) .>= 0
+)
+
+@assert all(
+    miuup_personalizado .<=
+    MIUUP_MAXIMO
+)
+
+@assert isapprox(
+    calcular_miuup_personalizado(1),
+    MIUUP_INICIAL;
+    atol = 1e-12,
+)
 
 println("\nTRAYECTORIA PERSONALIZADA DE MIUUP")
 println("-"^72)
@@ -452,7 +531,8 @@ anio_temperatura_maxima =
 
 @assert (
     temperatura_maxima_modificada <=
-    LIMITE_TEMPERATURA_C + 1e-5
+    LIMITE_TEMPERATURA_C +
+    TOLERANCIA_RESTRICCION_C
 )
 
 println("\nVERIFICACIÓN DEL ESCENARIO MODIFICADO")
@@ -715,11 +795,6 @@ ruta_documentacion = joinpath(
     "02_ejecucion_escenarios.md",
 )
 
-fecha_ejecucion = Dates.format(
-    now(),
-    "yyyy-mm-dd HH:MM",
-)
-
 open(
     ruta_documentacion,
     "w",
@@ -730,15 +805,6 @@ open(
         "# Ejecución de escenarios DICE2023",
     )
 
-    println(archivo)
-
-    println(
-        archivo,
-        "## Fecha",
-    )
-
-    println(archivo)
-    println(archivo, "`$(fecha_ejecucion)`")
     println(archivo)
 
     println(
@@ -847,8 +913,9 @@ open(
 
     println(
         archivo,
-        "El límite de 2.6 °C corresponde a los últimos dos ",
-        "dígitos del año de titulación, 2026.",
+        "El límite de $(LIMITE_TEMPERATURA_C) °C ",
+        "corresponde a los últimos dos dígitos del ",
+        "año de titulación, $(ANIO_TITULACION).",
     )
 
     println(archivo)
