@@ -20,12 +20,12 @@
 #
 # El script:
 #
-# - reutiliza los resultados generados por la fase 02;
-# - ejecuta únicamente el escenario oficial base;
-# - combina las tres simulaciones;
-# - calcula hitos y diferencias;
-# - genera cuatro gráficas exploratorias;
-# - documenta automáticamente los resultados.
+# - reutiliza los resultados generados por la fase 02
+# - ejecuta únicamente el escenario oficial base
+# - combina las tres simulaciones
+# - calcula hitos y diferencias
+# - genera seis gráficas exploratorias
+# - documenta automáticamente los resultados
 #
 # ============================================================
 
@@ -37,6 +37,7 @@ using DataFrames
 using CSV
 using PrettyTables
 using Plots
+using Plots.PlotMeasures
 using Dates
 
 
@@ -1020,8 +1021,23 @@ default(
     linewidth = 2.6,
     framestyle = :box,
     grid = true,
-    size = (1100, 700),
+
+    # Lienzo más amplio para títulos y leyendas.
+    size = (1400, 850),
     dpi = 300,
+
+    # Márgenes para evitar cortes en títulos,
+    # etiquetas de ejes y marcas temporales.
+    left_margin = 22mm,
+    right_margin = 18mm,
+    top_margin = 12mm,
+    bottom_margin = 18mm,
+
+    # Tipografía consistente y legible.
+    titlefontsize = 16,
+    guidefontsize = 12,
+    tickfontsize = 10,
+    legendfontsize = 9,
 )
 
 
