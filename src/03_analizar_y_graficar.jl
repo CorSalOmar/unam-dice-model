@@ -27,8 +27,8 @@
 using CSV
 using DataFrames
 using Plots
+using Plots.PlotMeasures
 using PrettyTables
-
 
 # %% 2. Rutas del proyecto
 
@@ -671,8 +671,22 @@ default(
     framestyle = :box,
     grid = true,
     legend = :topleft,
-    size = (1000, 650),
+
+    # Tamaño general del lienzo.
+    size = (1250, 780),
     dpi = 300,
+
+    # Márgenes para evitar cortes al guardar las figuras.
+    left_margin = 18mm,
+    right_margin = 14mm,
+    top_margin = 10mm,
+    bottom_margin = 14mm,
+
+    # Tamaños tipográficos consistentes.
+    titlefontsize = 16,
+    guidefontsize = 12,
+    tickfontsize = 10,
+    legendfontsize = 9,
 )
 
 
