@@ -4,7 +4,7 @@
 #
 # Objetivos:
 #
-# 1. Identificar la versión y ubicación local del paquete.
+# 1. Identificar la versión instalada y validar la carga del paquete.
 # 2. Revisar la interfaz pública de DICEModel.jl.
 # 3. Explorar la estructura DICEParameters.
 # 4. Ejecutar el escenario oficial costo-beneficio óptimo.
@@ -129,7 +129,7 @@ function indice_para_anio(
 end
 
 
-# %% 4. Identificar la instalación local de DICEModel
+# %% 4. Identificar la instalación de DICEModel
 
 identificador_paquete = Base.PkgId(DICEModel)
 
@@ -629,12 +629,12 @@ open(ruta_nota, "w") do archivo
 
     println(
         archivo,
-        "- Proyecto activo: `$(Base.active_project())`",
+        "- Ambiente: `Project.toml` del repositorio.",
     )
 
     println(
         archivo,
-        "- Código fuente local: `$(ruta_codigo_dice)`",
+        "- DICEModel se cargó correctamente desde el ambiente activo.",
     )
 
     println(archivo)

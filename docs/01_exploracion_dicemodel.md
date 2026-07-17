@@ -4,8 +4,8 @@
 
 - Versión de Julia: `1.10.11`
 - Versión de DICEModel: `0.2.1`
-- Proyecto activo: `d:\PruebasTecnicas\unam-dice-model\Project.toml`
-- Código fuente local: `D:\Julia\depot\packages\DICEModel\YiTQJ\src\DICEModel.jl`
+- Ambiente: `Project.toml` del repositorio.
+- DICEModel se cargó correctamente desde el ambiente activo.
 
 ## Modelo explorado
 
