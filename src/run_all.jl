@@ -33,6 +33,28 @@ const DIRECTORIO_SRC_RUN = joinpath(
     "src",
 )
 
+const ARCHIVOS_AMBIENTE_RUN = [
+    joinpath(
+        RAIZ_PROYECTO_RUN,
+        "Project.toml",
+    ),
+
+    joinpath(
+        RAIZ_PROYECTO_RUN,
+        "Manifest.toml",
+    ),
+]
+
+
+for ruta in ARCHIVOS_AMBIENTE_RUN
+
+    @assert isfile(ruta) """
+    No se encontró un archivo requerido del ambiente:
+
+    $(ruta)
+    """
+end
+
 
 # Permite usar GR sin una pantalla disponible.
 if !isinteractive() && !haskey(ENV, "GKSwstype")
@@ -62,6 +84,7 @@ Pkg.activate(
 )
 
 Pkg.instantiate()
+Pkg.precompile()
 
 println("\nAmbiente activo:")
 println("  ", Base.active_project())
@@ -203,12 +226,23 @@ for ruta in SALIDAS_REQUERIDAS_RUN
     $(ruta)
     """
 
+    tamano_bytes = filesize(ruta)
+
+    @assert tamano_bytes > 0 """
+    La salida existe, pero está vacía:
+
+    $(ruta)
+    """
+
     println(
         "✓ ",
         relpath(
             ruta,
             RAIZ_PROYECTO_RUN,
         ),
+        " — ",
+        tamano_bytes,
+        " bytes",
     )
 end
 

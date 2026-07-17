@@ -1,37 +1,86 @@
-# Resultados regenerables
+# ============================================================
+# RESULTADOS REGENERABLES
+# ============================================================
+
 outputs/figures/*
 outputs/tables/*
 
 !outputs/figures/.gitkeep
 !outputs/tables/.gitkeep
 
-# Datos locales
+
+# ============================================================
+# DATOS LOCALES
+# ============================================================
+
 data/raw/*
 data/processed/*
 
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 
-# Archivos temporales
+
+# ============================================================
+# JULIA
+# ============================================================
+
+# Preferencias específicas de una computadora.
+LocalPreferences.toml
+
+# Cobertura y análisis de memoria.
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+coverage/
+
+
+# ============================================================
+# ARCHIVOS TEMPORALES
+# ============================================================
+
 *.tmp
 *.log
 *.bak
 *~
+*.swp
+*.swo
 
-# Configuración local de VS Code
+
+# ============================================================
+# EDITORES
+# ============================================================
+
 .vscode/
+.idea/
 
-# Sistema operativo
+
+# ============================================================
+# SISTEMA OPERATIVO
+# ============================================================
+
 Thumbs.db
+Desktop.ini
 .DS_Store
 
-# Archivos auxiliares de LaTeX
+
+# ============================================================
+# ARCHIVOS AUXILIARES DE LATEX
+# ============================================================
+
 *.aux
 *.bbl
 *.bcf
 *.blg
 *.fdb_latexmk
 *.fls
+*.lof
+*.lot
+*.nav
 *.out
 *.run.xml
+*.snm
 *.synctex.gz
+*.synctex(busy)
+*.toc
+*.vrb
+*.xdv
